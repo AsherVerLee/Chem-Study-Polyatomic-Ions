@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry Ion Study App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 Chemistry Ion Study App</h1>
+            <p>Practice chemical ion names, formulas, and charges</p>
+        </header>
+
+        <div class="study-modes">
+            <button id="name-to-formula" class="mode-btn active">Name → Formula + Charge</button>
+            <button id="formula-to-name" class="mode-btn">Formula → Name + Charge</button>
+            <button id="mixed-mode" class="mode-btn">Mixed Practice</button>
+            <button id="match-mode" class="mode-btn">🎯 Match Game</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-label">Score:</span>
+                <span id="score">0</span>/<span id="total">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Streak:</span>
+                <span id="streak">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Hints:</span>
+                <span id="hints-used">0</span>
+            </div>
+        </div>
+
+        <div class="flashcard">
+            <div class="question-section">
+                <h2 id="question-type">Name the formula and charge:</h2>
+                <div class="ion-display" id="ion-display">Ammonium</div>
+            </div>
+
+            <div class="answer-section">
+                <div class="input-group">
+                    <label for="formula-input">Formula:</label>
+                    <input type="text" id="formula-input" placeholder="e.g., NH4, C2O4, SO4" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="charge-input">Charge:</label>
+                    <input type="text" id="charge-input" placeholder="e.g., 1+, 2-, 1 positive" autocomplete="off">
+                </div>
+                <div class="button-group">
+                    <button id="submit-btn">Submit Answer</button>
+                    <button id="hint-btn">💡 Hint</button>
+                    <button id="skip-btn">Skip</button>
+                </div>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <div class="match-game" id="match-game" style="display: none;">
+            <div class="match-instructions">
+                <h2>🎯 Match Game</h2>
+                <p>Tap a name, then tap its matching formula to score!</p>
+            </div>
+            
+            <div class="match-board">
+                <div class="match-column">
+                    <h3>Names</h3>
+                    <div class="match-items" id="match-names"></div>
+                </div>
+                <div class="match-column">
+                    <h3>Formulas</h3>
+                    <div class="match-items" id="match-formulas"></div>
+                </div>
+            </div>
+            
+            <div class="match-feedback" id="match-feedback"></div>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <span class="progress-text" id="progress-text">0 / 25 ions studied</span>
+        </div>
+
+        <div class="controls">
+            <button id="restart-btn">Restart Session</button>
+            <button id="show-all-btn">Show All Ions</button>
+        </div>
+
+        <footer class="keyboard-shortcuts">
+            <small>💡 Keyboard shortcuts: Enter = Submit • Ctrl+H = Hint • Ctrl+S = Skip</small>
+        </footer>
+
+        <div class="ion-reference" id="ion-reference" style="display: none;">
+            <h3>Ion Reference</h3>
+            <div class="reference-grid" id="reference-grid"></div>
+            <button id="close-reference">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
